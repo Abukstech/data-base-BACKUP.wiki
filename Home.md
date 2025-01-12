@@ -1,7 +1,7 @@
 # MongoDB Backup and Upload Process to Azure
 
 ## Overview
-This document outlines the step-by-step process for MongoDB backup, using the MongoDB built-in tool `mongodump`; it supports self-hosted MongoDb instances as well as  Altas-hosted instances. Then upload them to Azure Blob storage using the Azure CLI.
+This document outlines the step-by-step process for creating MongoDB backups using the built-in `mongodump` tool, which supports both self-hosted and Atlas-hosted MongoDB instances and uploading the backups to Azure Blob Storage using the Azure CLI.
 
 ## Prerequisites
 The following requirements must be met before starting this process.
@@ -47,7 +47,7 @@ Example Bash Script
  ![backup](https://res.cloudinary.com/dfqu9xh4w/image/upload/v1736663469/tnvw0euqyeguhwhuift0.png)
 
 
-Schedule the script using the Windows task schedular or the cron tab on Linux.
+Schedule the script to run periodically using the Windows task schedular or the cron tab on Linux.
 
 
 **Testing can be done using the `mongorestore` command to restore the backup files on mongoDB Instance**
