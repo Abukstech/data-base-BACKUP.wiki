@@ -14,3 +14,24 @@ The following requirements must be met before starting up this process.
 * Generate the Shared Access Signature (SAS) from the newly created container. You can generate either the  SAS token it self or the SAS url, for this process i'd be usig the URL as it combines the token and the storage and container name .
 * Ensure you grant the necessary permission for the SAS URL generated which includes "Read, write , Edit" permissions.
 
+## Process
+### Step 1: Backup MongoDB Database
+Create a dump of your database using the `mongodump` command.
+`mongodump --uri="<your_mongodb_connection_uri>" --out=/path/to/backup/directory`
+
+* Replace <your_mongodb_connection_uri> with your MongoDB connection string.
+* The `--out` flag shoud point to the directory you want to store you backup files in your machine.
+* Verify that the dump files are created in the specified directory
+### Step 2: Upload Backup to Azure Blob Storage
+To upload the backup files to azure blob storage using the azure cli run the following command on your terminal.
+
+`az storage blob upload-batch \
+    --destination "https://<storage_account_name>.blob.core.windows.net/<container_name>?<sas_token>" \
+    --source /path/to/backup/directory \
+    --overwrite`
+
+* The `--destination` flag points to the location that would receive your files . You pass in the SAS url so it can be saved in the created container.
+* The `--source` flag points to the directory that contains the back up files. You can as well `cd` to the directory that contain the files and pass this instead `--source .`.
+ 
+
+
