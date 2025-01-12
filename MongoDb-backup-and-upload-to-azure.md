@@ -33,7 +33,7 @@ To upload the backup files to azure blob storage using the azure cli run the fol
     --overwrite`
 
 * The `--destination` flag points to the location that would receive your files. You pass in the SAS URL so it can be saved in the created container.
-* The `--source` flag points to the directory that contains the backup files. You can also `cd` to the directory that contains the files and pass this instead of `--source .`.
+* The `--source` flag points to the directory that contains the backup files. You can also `cd` to the directory that contains the files and pass this instead`--source .`.
 * The `overwrite` flag ensures that new backups replace the old backups whenever an upload is done.
 * Ensure the upload is successful by checking your Azure portal.
 
