@@ -22,6 +22,7 @@ Create a dump of your database using the `mongodump` command.
 * Replace <your_mongodb_connection_uri> with your MongoDB connection string.
 * The `--out` flag shoud point to the directory you want to store you backup files in your machine.
 * Verify that the dump files are created in the specified directory
+
 ### Step 2: Upload Backup to Azure Blob Storage
 To upload the backup files to azure blob storage using the azure cli run the following command on your terminal.
 
@@ -31,7 +32,17 @@ To upload the backup files to azure blob storage using the azure cli run the fol
     --overwrite`
 
 * The `--destination` flag points to the location that would receive your files . You pass in the SAS url so it can be saved in the created container.
-* The `--source` flag points to the directory that contains the back up files. You can as well `cd` to the directory that contain the files and pass this instead `--source .`.
- 
+* The `--source` flag points to the directory that contains the back up files. You can as well `cd` to the directory that contain the files and pass this instead `--source .` .
+* The `overwrite` flag ensures that new backups replaces the old backups whenever an upload is done.
+* Ensure the upload is successful by checking your Azure portal.
+
+### Step 3: Automate the Process
+
+To automate the both processes you can write a bash script and schedule as a cron job.
+
+Example Bash Script
+
+
+ ![backup](https://res.cloudinary.com/dfqu9xh4w/image/upload/v1736663469/tnvw0euqyeguhwhuift0.png)
 
 
